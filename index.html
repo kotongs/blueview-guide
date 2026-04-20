@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blue View">
+<meta name="theme-color" content="#1e5a7a">
+<title>Blue View Lake Home — Guest Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lake: #1e5a7a;
+  --lake-mid: #2a7a9e;
+  --lake-pale: #e4f0f5;
+  --sand: #f7f3ed;
+  --sand-warm: #efe8db;
+  --sunset: #d4854a;
+  --sunset-glow: #f0a96e;
+  --pine: #3b6b4c;
+  --charcoal: #2c2c2c;
+  --text: #3a3a3a;
+  --text-soft: #6b6b6b;
+  --white: #fff;
+  --divider: rgba(0,0,0,0.07);
+  --r: 10px;
+  --shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{font-family:'Nunito Sans',sans-serif;color:var(--text);background:var(--sand);line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--lake);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Hero */
+.hero{position:relative;min-height:80vh;display:flex;align-items:flex-end;background:linear-gradient(170deg,#0f3d54 0%,var(--lake) 35%,var(--lake-mid) 70%,#4a9ab8 100%);padding:0 1.5rem 4rem;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:80px;background:var(--sand);border-radius:50% 50% 0 0 / 100% 100% 0 0}
+.hero-shimmer{position:absolute;bottom:60px;left:-10%;right:-10%;height:180px;background:repeating-linear-gradient(90deg,transparent,rgba(255,255,255,0.03) 2px,transparent 4px);animation:drift 12s linear infinite}
+@keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(40px)}}
+.hero-content{position:relative;z-index:2;text-align:center;color:#fff;width:100%;max-width:600px;margin:0 auto}
+.hero-eyebrow{font-size:.7rem;letter-spacing:3.5px;text-transform:uppercase;opacity:.7;margin-bottom:1rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,8vw,4rem);font-weight:600;line-height:1.1;margin-bottom:.6rem}
+.hero-sub{font-size:1rem;font-weight:300;opacity:.85;margin-bottom:1.8rem}
+.hero-addr{font-size:.8rem;opacity:.55;letter-spacing:.4px}
+
+/* Sticky Nav */
+.nav{position:sticky;top:0;z-index:100;background:rgba(247,243,237,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--divider);overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav ul{display:flex;list-style:none;padding:0 .8rem;min-width:max-content}
+.nav a{display:block;padding:14px 13px;font-size:.72rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--text-soft);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav a:hover{color:var(--lake);border-bottom-color:var(--lake);text-decoration:none}
+
+/* Quick Info */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--divider);max-width:700px;margin:-2rem auto 0;position:relative;z-index:3;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.quick-item{background:var(--white);padding:1.2rem .8rem;text-align:center}
+.quick-icon{font-size:1.4rem;margin-bottom:.3rem}
+.quick-label{font-size:.65rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-soft);margin-bottom:.15rem}
+.quick-value{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--charcoal)}
+
+/* Sections */
+.container{max-width:700px;margin:0 auto;padding:0 1.5rem}
+section{padding:3rem 0}
+section+section{border-top:1px solid var(--divider)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--charcoal);margin-bottom:.3rem;line-height:1.2}
+.section-subtitle{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--sunset);margin-bottom:1.5rem;font-weight:600}
+
+/* Cards */
+.card{background:var(--white);border-radius:var(--r);padding:1.4rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.card h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;margin-bottom:.4rem;color:var(--charcoal)}
+.card p,.card li{font-size:.92rem;line-height:1.65;color:var(--text)}
+.card ul{padding-left:1.2rem;margin-top:.4rem}
+.card li{margin-bottom:.3rem}
+
+/* WiFi Box */
+.wifi-box{background:linear-gradient(135deg,var(--lake),var(--lake-mid));color:#fff;border-radius:var(--r);padding:1.8rem;text-align:center;margin:1rem 0;box-shadow:0 4px 24px rgba(30,90,122,.2)}
+.wifi-box .label{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:.2rem}
+.wifi-box .value{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;letter-spacing:1px}
+.wifi-box .divider{width:40px;height:1px;background:rgba(255,255,255,.3);margin:1rem auto}
+
+/* Restaurant List */
+.resto{display:flex;gap:1rem;align-items:flex-start;padding:1rem 0;border-bottom:1px solid var(--divider)}
+.resto:last-child{border-bottom:none}
+.resto-icon{width:36px;height:36px;border-radius:50%;background:var(--lake-pale);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:.15rem}
+.resto-name{font-weight:600;font-size:.95rem;color:var(--charcoal)}
+.resto-desc{font-size:.85rem;color:var(--text-soft);margin-top:.1rem}
+
+/* Callout */
+.callout{background:var(--lake-pale);border-left:3px solid var(--lake);border-radius:0 var(--r) var(--r) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:.9rem}
+.callout-warn{background:#fef3e6;border-left-color:var(--sunset)}
+
+/* Contact Bar */
+.contact-bar{background:var(--charcoal);color:#fff;padding:2.5rem 1.5rem;text-align:center}
+.contact-bar h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;margin-bottom:.5rem}
+.contact-bar a{color:var(--sunset-glow);font-weight:600}
+.contact-bar p{font-size:.9rem;opacity:.8;margin-bottom:.3rem}
+
+/* Footer */
+footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;padding:1.5rem;font-size:.75rem;border-top:1px solid rgba(255,255,255,.08)}
+
+/* Animations */
+@media(prefers-reduced-motion:no-preference){
+  .fade-in{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+}
+
+/* Print friendly */
+@media print{
+  .nav,.hero-shimmer{display:none}
+  .hero{min-height:auto;padding:2rem;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  section{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-shimmer"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Guest Guide</div>
+    <h1>Blue View<br>Lake Home</h1>
+    <p class="hero-sub">Your lakeside escape on Lake Barkley</p>
+    <p class="hero-addr">756 Blue Springs Blvd, Cadiz, KY 42211</p>
+  </div>
+</header>
+
+<!-- Nav -->
+<nav class="nav">
+  <ul>
+    <li><a href="#arrival">Arrival</a></li>
+    <li><a href="#wifi">WiFi</a></li>
+    <li><a href="#house">House</a></li>
+    <li><a href="#outdoors">Outdoors</a></li>
+    <li><a href="#eat">Eat</a></li>
+    <li><a href="#explore">Explore</a></li>
+    <li><a href="#rules">Rules</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="#checkout">Checkout</a></li>
+  </ul>
+</nav>
+
+<!-- Quick Info -->
+<div class="container">
+  <div class="quick">
+    <div class="quick-item">
+      <div class="quick-icon">🔑</div>
+      <div class="quick-label">Check-in</div>
+      <div class="quick-value">4:00 PM</div>
+    </div>
+    <div class="quick-item">
+      <div class="quick-icon">🚪</div>
+      <div class="quick-label">Check-out</div>
+      <div class="quick-value">11:00 AM</div>
+    </div>
+    <div class="quick-item">
+      <div class="quick-icon">📞</div>
+      <div class="quick-label">Host</div>
+      <div class="quick-value"><a href="tel:2708818322" style="color:inherit;text-decoration:none">Keith</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- Arrival -->
+<div class="container">
+<section id="arrival" class="fade-in">
+  <div class="section-subtitle">Planning Your Arrival</div>
+  <h2 class="section-title">Getting Here</h2>
+  <div class="card">
+    <h4>📍 Address</h4>
+    <p>756 Blue Springs Blvd, Cadiz, KY 42211<br>
+    <a href="https://maps.google.com/?q=756+Blue+Springs+Blvd+Cadiz+KY+42211" target="_blank">Open in Google Maps →</a></p>
+  </div>
+  <div class="card">
+    <h4>🔐 Door Codes</h4>
+    <p>We'll send your personal entry code before your arrival. The code works on both the <strong>front door</strong> and the <strong>downstairs entrance</strong>.</p>
+    <p style="margin-top:.5rem">After entering your code, press the small circular button at the bottom to submit. That same button locks the door without a code.</p>
+    <div class="callout-warn callout">Please make sure you've received your code before traveling. If you haven't, contact us — there's nothing worse than arriving somewhere new and not being able to get in!</div>
+  </div>
+  <div class="card">
+    <h4>🅿️ Parking</h4>
+    <p>Large driveway fits 6+ cars comfortably. Overflow parking available along the side of the house and on the yard. You won't have trouble finding a spot even with a big group.</p>
+  </div>
+  <div class="card">
+    <h4>⏰ Arriving Early?</h4>
+    <p>We can sometimes arrange early check-in — just ask! If you arrive before 4 PM, hit up <strong>Hancock's Grocery</strong> for supplies (they have a great deli) or grab lunch at one of the local restaurants. You'll have more time to relax once you're settled in.</p>
+  </div>
+  <div class="card">
+    <h4>📷 Cameras</h4>
+    <p>We have a Ring camera at the front door and a camera in the locked garage. Neither is actively monitored — they're there for security only. There are no cameras inside the home or in any private areas.</p>
+  </div>
+</section>
+
+<!-- WiFi -->
+<section id="wifi" class="fade-in">
+  <div class="section-subtitle">Stay Connected</div>
+  <h2 class="section-title">WiFi</h2>
+  <div class="wifi-box">
+    <div class="label">Network</div>
+    <div class="value">Blue View</div>
+    <div class="divider"></div>
+    <div class="label">Password</div>
+    <div class="value">lakelove</div>
+  </div>
+  <p style="text-align:center;font-size:.88rem;color:var(--text-soft);margin-top:.8rem">1 Gbps speeds · WiFi extends to the dock · We recommend WiFi calling — cell coverage can be spotty out here on the lake.</p>
+</section>
+
+<!-- House -->
+<section id="house" class="fade-in">
+  <div class="section-subtitle">Inside the Home</div>
+  <h2 class="section-title">Your Space</h2>
+
+  <div class="card">
+    <h4>🍳 Kitchen</h4>
+    <p>Fully equipped main floor kitchen with gas range, microwave, coffee maker, toaster, and dishwasher. All appliance manuals are in the middle drawer of the unit left of the sink.</p>
+    <ul>
+      <li><strong>Dishwasher:</strong> Insert a tablet into the flip box on the inside of the door, press your program, then press start.</li>
+      <li><strong>Fridge:</strong> Knock twice on the glass door to peek inside! The freezer has a craft ice maker at the top.</li>
+      <li><strong>Nugget ice maker:</strong> On the ground floor — fill it with water manually and it cranks out ice quickly.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>🌡️ Heating & Cooling</h4>
+    <p>Each floor has its own digital thermostat — feel free to adjust to your comfort.</p>
+  </div>
+
+  <div class="card">
+    <h4>🌀 Ceiling Fans</h4>
+    <ul>
+      <li><strong>Main living room:</strong> Controlled by a white remote (usually on the coffee table). The wall switch must be in the "on" position first.</li>
+      <li><strong>Primary bedroom:</strong> Wall switch only — double-tap quickly to adjust fan speed or dim the light. Single tap turns on/off.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>👕 Laundry</h4>
+    <ul>
+      <li><strong>Main floor:</strong> Separate washer and dryer in the utility room next to the kitchen. Laundry pods provided.</li>
+      <li><strong>Ground floor:</strong> Combination washer/dryer. The dryer doesn't vent outside — add some water to the lint collector to keep lint from flying around!</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>📺 Entertainment</h4>
+    <ul>
+      <li><strong>TVs:</strong> All use Roku. Log into your streaming services and use <a href="https://support.roku.com/article/360015611254" target="_blank">Guest Mode</a> to auto-logout when your stay ends.</li>
+      <li><strong>Gaming table:</strong> The dining room table slides open to reveal a shuffleboard court/bowling lane. Bowling pins and extras are in a bag in the pantry.</li>
+      <li><strong>Pool table:</strong> On the ground floor rec room.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>🧴 What's Provided</h4>
+    <ul>
+      <li>Towels and bed linens</li>
+      <li>Coffee, basic paper products (TP, paper towels)</li>
+      <li>Soap, shampoo, dish soap</li>
+      <li>Laundry pods, dishwasher tablets</li>
+      <li>USB-C and Lightning charging cables throughout the house<br><em style="font-size:.85rem;color:var(--text-soft)">(Please leave these for the next guests!)</em></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>🎒 What to Bring</h4>
+    <ul>
+      <li>Personal toiletries</li>
+      <li>Camera, chargers</li>
+      <li>Flashlights, batteries</li>
+      <li>Waterproof bags for phones — lots end up at the bottom of the lake 😬</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Outdoors -->
+<section id="outdoors" class="fade-in">
+  <div class="section-subtitle">Lake Life</div>
+  <h2 class="section-title">Outdoors</h2>
+
+  <div class="card">
+    <h4>♨️ Hot Tub</h4>
+    <p>Our 7-seat hot tub uses a salt water system — salt converts to chlorine to keep the water clean and fresh.</p>
+    <p style="margin-top:.5rem">Hit the <strong>"Boost" button</strong> on the hot tub menu each time you dip in to maximize chlorine production. Supplies (test strips, chlorine granules, anti-foam, pH adjusters) are on the shelf in the basement garage.</p>
+  </div>
+
+  <div class="card">
+    <h4>🚤 Dock & Boat</h4>
+    <ul>
+      <li>Private dock with an 8-foot slip — guests welcome to use the slip or tie off to the side</li>
+      <li>Community boat ramp nearby — search <a href="https://maps.google.com/?q=Blue+Springs+Boat+Ramp+Cadiz+KY" target="_blank">"Blue Springs Boat Ramp"</a> on Google Maps</li>
+      <li>Please use <strong>idle speed</strong> when traveling in the bay</li>
+    </ul>
+    <div class="callout-warn callout"><strong>Dock power:</strong> Rain can trip the dock breaker. It's on the side of the house by the HVAC units, labeled "Dock." You may need to wait for the circuit to dry before resetting. Extension cords are by the floats if needed to reach the dock.</div>
+  </div>
+
+  <div class="card">
+    <h4>🔥 Grills & Fire Pits</h4>
+    <p>Charcoal BBQ and a propane gas grill available. If the propane runs out, let us know. Two fire pits with a wood pile — perfect for evening s'mores.</p>
+  </div>
+
+  <div class="card">
+    <h4>🏖️ Lake Equipment</h4>
+    <p>Help yourselves to life jackets, rafts, inflatables, and games in the ground floor garage. Access via the double doors on the ground floor — unlock the garage from inside using the silver latch on the right. Inflatable patch kits are on the table.</p>
+    <p>Two picnic tables, sun loungers, and non-breakable outdoor tableware on the ground floor for al fresco dining.</p>
+    <div class="callout">Our homeowners insurance doesn't cover kayak use by guests due to drowning risk. If someone does use a kayak — please wear a life jacket and be extremely careful.</div>
+  </div>
+
+  <div class="card">
+    <h4>🎣 Fishing</h4>
+    <p>Lake Barkley is a premier fishing destination — bass, crappie, catfish, and bluegill. <strong>A Kentucky fishing license is required</strong> for anyone 16 and older.</p>
+    <ul>
+      <li>1-day non-resident: ~$16</li>
+      <li>7-day non-resident: ~$37</li>
+      <li>Kids under 16: free</li>
+      <li>Buy online at <a href="https://fw.ky.gov" target="_blank">fw.ky.gov</a> or the free <strong>Fish Boat KY</strong> app</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>⚡ EV Charger</h4>
+    <p>We have an EV charger in the locked garage — available to guests upon request. It shares a circuit with the dryer so both can't run simultaneously. Just let us know and we'll open the garage remotely.</p>
+  </div>
+</section>
+
+<!-- Eat -->
+<section id="eat" class="fade-in">
+  <div class="section-subtitle">Where to Eat</div>
+  <h2 class="section-title">Our Favorites</h2>
+
+  <div class="card" style="padding:1rem 1.4rem">
+    <div class="resto">
+      <div class="resto-icon">🥩</div>
+      <div>
+        <div class="resto-name">Harper House</div>
+        <div class="resto-desc">Upscale dining in a converted grain bin near I-24. Creative menu, great atmosphere.</div>
+      </div>
+    </div>
+    <div class="resto">
+      <div class="resto-icon">🍖</div>
+      <div>
+        <div class="resto-name">Triplet's BBQ</div>
+        <div class="resto-desc">Hickory smoked pulled pork and Texas-style brisket. Next door to Harper House.</div>
+      </div>
+    </div>
+    <div class="resto">
+      <div class="resto-icon">🍸</div>
+      <div>
+        <div class="resto-name">Boyd's Tavern</div>
+        <div class="resto-desc">Speakeasy in the basement of the historic Red Brick Inn. Craft cocktails and rotating food specials. Thu–Sat only.</div>
+      </div>
+    </div>
+    <div class="resto">
+      <div class="resto-icon">🌮</div>
+      <div>
+        <div class="resto-name">El Bracero</div>
+        <div class="resto-desc">Authentic Mexican, local favorite. Great queso.</div>
+      </div>
+    </div>
+    <div class="resto">
+      <div class="resto-icon">🌮</div>
+      <div>
+        <div class="resto-name">Señor Lopez</div>
+        <div class="resto-desc">Newer Mexican spot with great service and delicious food.</div>
+      </div>
+    </div>
+    <div class="resto">
+      <div class="resto-icon">🌯</div>
+      <div>
+        <div class="resto-name">No Way Jose</div>
+        <div class="resto-desc">Mexican on Hopkinsville Rd. Authentic and satisfying.</div>
+      </div>
+    </div>
+    <div class="resto">
+      <div class="resto-icon">🍔</div>
+      <div>
+        <div class="resto-name">Ferrell's Snappy Service</div>
+        <div class="resto-desc">Classic diner on Main Street, serving the community for nearly 100 years.</div>
+      </div>
+    </div>
+    <div class="resto">
+      <div class="resto-icon">🌅</div>
+      <div>
+        <div class="resto-name">Windows on the Water</div>
+        <div class="resto-desc">Lake view dining at Lake Barkley State Resort Park lodge. Southern cuisine with stunning views.</div>
+      </div>
+    </div>
+    <div class="resto">
+      <div class="resto-icon">🪵</div>
+      <div>
+        <div class="resto-name">Cracker Barrel</div>
+        <div class="resto-desc">Right off the Cadiz exit at 74 Hospitality Lane. Reliable comfort food.</div>
+      </div>
+    </div>
+    <div class="resto" style="border-bottom:none">
+      <div class="resto-icon">⭐</div>
+      <div>
+        <div class="resto-name">Patti's 1880s Settlement</div>
+        <div class="resto-desc">Grand Rivers, ~30 min drive. Famous 2-inch pork chops and mile-high meringue pies. Gift shops, animal park. Worth the trip.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>🛒 Groceries</h4>
+    <p><strong>Hancock's Grocery</strong> — unique local grocery with a terrific deli and all the staples. Our top pick.</p>
+    <p><strong>Food Giant</strong> — another full grocery store in town.</p>
+    <p>You'll also find plenty of <strong>Dollar Generals</strong> nearby for basics. The nearest <strong>Walmart</strong> is in Hopkinsville, about 30 minutes away.</p>
+    <div class="callout-warn callout">Grocery delivery services (Instacart, Walmart+) do not deliver to this area. Stock up before you arrive!</div>
+  </div>
+</section>
+
+<!-- Explore -->
+<section id="explore" class="fade-in">
+  <div class="section-subtitle">Things to Do</div>
+  <h2 class="section-title">Explore the Area</h2>
+
+  <div class="card">
+    <h4>🏞️ Land Between the Lakes</h4>
+    <p>170,000-acre national recreation area between Kentucky Lake and Lake Barkley. Hiking, wildlife viewing, The Homeplace living history farm, Woodlands Nature Station (with endangered red wolves!), and the Elk & Bison Prairie drive-through. An absolute must-visit.</p>
+  </div>
+
+  <div class="card">
+    <h4>⛵ Lake Barkley State Resort Park</h4>
+    <p>Minutes from the house. Marina with boat rentals, beach, horseback riding stables (summer), golf course, fitness center, and Windows on the Water restaurant. The marina has jet ski rentals too.</p>
+  </div>
+
+  <div class="card">
+    <h4>🎨 Janice Mason Art Museum</h4>
+    <p>Located at the Cadiz Community Art Center, showcasing rotating exhibitions across artistic disciplines. The Southern Kentucky Independent Theatre also performs here — check their Facebook for shows.</p>
+  </div>
+
+  <div class="card">
+    <h4>🏘️ Downtown Cadiz</h4>
+    <p>Charming Main Street lined with antique shops, boutiques, art galleries, and home decor stores. Perfect for a leisurely afternoon of browsing.</p>
+  </div>
+
+  <div class="card">
+    <h4>🌊 Venture River Water Park</h4>
+    <p>Eddyville, about 30 minutes away. Water slides, wave pools, lazy river. Open seasonally Memorial Day through Labor Day. Great for families.</p>
+  </div>
+
+  <div class="card">
+    <h4>🥃 Casey Jones Distillery</h4>
+    <p>Local craft distillery offering tours and tastings in a relaxed setting. A fun afternoon outing.</p>
+  </div>
+
+  <div class="card">
+    <h4>🌤️ Weather</h4>
+    <p><a href="https://weather.com/weather/tenday/l/Cadiz+KY?canonicalCityId=8fe5e346b45928d8672c79c7b39bebd9ce4d86d736bcc3c35c01b1d1648" target="_blank">Check the 10-day forecast →</a></p>
+    <p style="font-size:.88rem;color:var(--text-soft);margin-top:.3rem">Remember: there's no such thing as bad weather, just inappropriate clothing. 😄</p>
+  </div>
+</section>
+
+<!-- Rules -->
+<section id="rules" class="fade-in">
+  <div class="section-subtitle">House Policies</div>
+  <h2 class="section-title">Rules & Info</h2>
+
+  <div class="card">
+    <h4>🤫 Quiet Hours</h4>
+    <p>10 PM – 8 AM. We're in a residential community — our neighbors are wonderful and we'd like to keep it that way.</p>
+  </div>
+
+  <div class="card">
+    <h4>🚭 Smoking</h4>
+    <p>This is a smoke-free home, including all outdoor areas. No smoking of any substance, including vaping.</p>
+  </div>
+
+  <div class="card">
+    <h4>🐾 Pets</h4>
+    <p>Pets are welcome! We just ask that owners are responsible for any damages. We don't have a fenced yard, so please keep an eye on your fur babies near the water.</p>
+  </div>
+
+  <div class="card">
+    <h4>💔 Breakages</h4>
+    <p>Accidents happen! If something breaks, just let us know. Minor things — no charge. For bigger issues (like a TV screen), we'll work it out with you before you leave so there are no surprises.</p>
+  </div>
+
+  <div class="card">
+    <h4>🗑️ Trash</h4>
+    <p>Trash day is <strong>Wednesday</strong>. We have 4 bins total — if you can, please position them at the end of the driveway for pickup.</p>
+    <p style="margin-top:.5rem">No curbside recycling in Cadiz, but you can drop recycling at the <a href="https://www.triggcounty.com/trigg_county_recycling/index.php" target="_blank">Trigg County Recycling Center</a> (2759 Hopkinsville Road) on your way out. They accept scrap metal, aluminum, plastics, paper, and metal cans.</p>
+  </div>
+
+  <div class="card">
+    <h4>⚡ Power Outages</h4>
+    <p>The electrical supply can be a bit twitchy — power surges occasionally trip a breaker. Two breaker panels:</p>
+    <ul>
+      <li><strong>Main floor:</strong> Closet in the small bedroom off the primary bedroom</li>
+      <li><strong>Ground floor:</strong> Closet where the cleaning supplies are</li>
+      <li><strong>Dock:</strong> Side of house by HVAC units, labeled "Dock" — rain often trips this one. May need to dry before resetting.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>🔒 Garage</h4>
+    <p>The main garage is locked — it stores our personal belongings. If you need extra chairs or access to the EV charger, just ask and we can open it remotely.</p>
+  </div>
+</section>
+
+<!-- Safety -->
+<section id="safety" class="fade-in">
+  <div class="section-subtitle">Important</div>
+  <h2 class="section-title">Safety</h2>
+
+  <div class="card">
+    <h4>🚨 Emergencies</h4>
+    <p>For ambulance, police, or fire — <strong>call 911 immediately</strong>. State your location as:<br><strong>756 Blue Springs Blvd, Cadiz, KY 42211</strong></p>
+    <p style="margin-top:.5rem">Nearest hospital: <strong>Trigg County Hospital</strong> in Cadiz. The ER is usually quick.</p>
+  </div>
+
+  <div class="card">
+    <h4>🔥 In Case of Fire</h4>
+    <ul>
+      <li>Exit the property immediately</li>
+      <li>Account for all persons</li>
+      <li>Call 911 and ask for FIRE</li>
+      <li>State your location: 756 Blue Springs Blvd</li>
+      <li>Do not re-enter until a Fire Officer clears it</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Checkout -->
+<section id="checkout" class="fade-in">
+  <div class="section-subtitle">Heading Home</div>
+  <h2 class="section-title">Check-out</h2>
+
+  <div class="card">
+    <h4>🕚 Check-out Time: 11 AM</h4>
+    <p>Need a later checkout? Let us know in advance and we'll do our best — but if guests are arriving that day, we likely can't accommodate it since our cleaning crew needs time to prepare.</p>
+  </div>
+
+  <div class="card">
+    <h4>✅ Before You Go</h4>
+    <p>You're on vacation — no deep cleaning needed! Our crew handles it all. Just a few quick things that really help:</p>
+    <ul>
+      <li>Start the dishwasher if you've loaded it</li>
+      <li>Check the dryer for any leftover items</li>
+      <li>Take trash to the bins</li>
+      <li>Make sure all doors are locked behind you</li>
+    </ul>
+    <p style="margin-top:.8rem">We hope you had a wonderful stay and wish you safe travels home! 💙</p>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="fade-in" style="padding-bottom:2rem">
+  <div class="section-subtitle">One Last Thing</div>
+  <h2 class="section-title">We Love Reviews</h2>
+  <div class="card">
+    <p>VRBO and Airbnb will send you a review request automatically. A star rating and a sentence or two about your stay means the world to us.</p>
+    <p style="margin-top:.5rem">Was it the comfy beds? The lake views? The hot tub? Whatever made your stay special — we'd love to hear about it.</p>
+    <p style="margin-top:.5rem">If you're unable to leave 5 stars, please reach out to us first — you're the key to helping our next guests have a wonderful time.</p>
+    <p style="margin-top:1rem;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal)">Thank you for staying with us! 🏡</p>
+  </div>
+</section>
+</div>
+
+<!-- Contact -->
+<div class="contact-bar">
+  <h3>Need Us?</h3>
+  <p>📞 <a href="tel:2708818322">270-881-8322</a> (call or text)</p>
+  <p>✉️ <a href="mailto:keithtoms@gmail.com">keithtoms@gmail.com</a></p>
+</div>
+
+<footer>
+  © 2026 Blue View Lake Home · 756 Blue Springs Blvd, Cadiz, KY 42211
+</footer>
+
+<script>
+// Intersection Observer for fade-in animations
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+}
+// Smooth active nav highlighting
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-80)current=s.getAttribute('id')});
+  navLinks.forEach(a=>{a.style.borderBottomColor=a.getAttribute('href')==='#'+current?'var(--lake)':'transparent';a.style.color=a.getAttribute('href')==='#'+current?'var(--lake)':''});
+});
+</script>
+</body>
+</html>
